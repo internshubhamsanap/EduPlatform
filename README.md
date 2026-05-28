@@ -1,1 +1,1 @@
-# EduPlatform
+# EduPlatform Educational Platform
