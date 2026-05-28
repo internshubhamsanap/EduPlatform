@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edu Platform</title>
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+
+<body>
+<nav class="navbar">
+
+<div class="logo">
+    EduPlatform
+</div>
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+{% if user.is_authenticated %}
+
+    <span class="welcome-text">
+        {% if user.is_superuser or user.is_staff %}
+            👑 Welcome Admin
+        {% else %}
+            👋 Welcome {{ user.first_name }}
+        {% endif %}
+    </span>
+
+    {% if user.is_superuser or user.is_staff %}
+        <a href="/adminpanel/" class="nav-btn">Admin Dashboard</a>
+    {% else %}
+        <a href="/dashboard/" class="nav-btn">Dashboard</a>
+    {% endif %}
+
+    <a href="/accounts/logout/" class="logout-btn">Logout</a>
+
+{% else %}
+
+    <a href="/accounts/login/?next={{ request.path }}" class="nav-btn">Login</a>
+    <a href="/accounts/register/?next={{ request.path }}" class="nav-btn register">Register</a>
+
+{% endif %}
+
+</div>
+
+</nav>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<!-- ABOUT -->
+<div class="footer-col">
+
+<h3>EduPlatform</h3>
+
+<p>
+Structured learning platform providing Study Material, Mock Tests and Test Series for students.
+</p>
+
+</div>
+
+
+<!-- QUICK LINKS -->
+<div class="footer-col">
+
+<h4>Quick Links</h4>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/accounts/login/">Login</a></li>
+
+<li><a href="/accounts/register/">Register</a></li>
+
+</ul>
+
+</div>
+
+
+<!-- CONTENT -->
+<div class="footer-col">
+
+<h4>Content</h4>
+
+<ul>
+
+<li><a href="#">Study Material</a></li>
+
+<li><a href="#">Mock Tests</a></li>
+
+<li><a href="#">Test Series</a></li>
+
+</ul>
+
+</div>
+
+
+<!-- CONTACT -->
+<div class="footer-col">
+
+<h4>Contact</h4>
+
+<p>Email: support@eduplatform.com</p>
+
+<p>India</p>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<p>
+© {% now "Y" %} EduPlatform By Mr. Shubham Sanap All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+
+
+</body>
+
+</html>

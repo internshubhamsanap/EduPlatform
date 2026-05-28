@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="title">{{standard.name}} Chapters</h1>
+
+<div class="card-container">
+
+{% for c in chapters %}
+
+<a href="/chapter/{{c.id}}/" class="card">
+
+<h3>{{c.title}}</h3>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

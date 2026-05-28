@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="title">Select Your Class</h1>
+
+<div class="card-container">
+
+{% for s in standards %}
+
+<a href="/standard/{{s.id}}/" class="card">
+
+<h2>{{s.name}}</h2>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+
+
+
+
+<h1 class="title">Test Series</h1>
+
+<div class="card-container">
+
+{% for t in testseries %}
+
+<div class="card">
+
+<h3>{{t.title}}</h3>
+
+{% if t.is_premium %}
+
+<span class="premium">Premium</span>
+
+<a href="/payment/buy/{{t.id}}/test_series/" class="btn">
+Buy ₹{{t.price}}
+
+</a>
+
+{% else %}
+
+<a href="{{t.file.url}}" class="btn">
+
+Open
+
+</a>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+{% endblock %}

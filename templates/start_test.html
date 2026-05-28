@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{test.title}}</h1>
+
+<h3>
+Time Left:
+<span id="timer">
+{{test.duration}}:00
+</span>
+</h3>
+
+<form method="post" action="{% url 'submit_test' test.id %}" id="testForm">
+{% csrf_token %}
+
+{% for q in questions %}
+
+<div class="card">
+
+<p><b>Q{{forloop.counter}}. {{q.question}}</b></p>
+
+<label>
+<input type="radio" name="{{q.id}}" value="1">
+{{q.option1}}
+</label>
+<br>
+
+<label>
+<input type="radio" name="{{q.id}}" value="2">
+{{q.option2}}
+</label>
+<br>
+
+<label>
+<input type="radio" name="{{q.id}}" value="3">
+{{q.option3}}
+</label>
+<br>
+
+<label>
+<input type="radio" name="{{q.id}}" value="4">
+{{q.option4}}
+</label>
+
+</div>
+
+{% endfor %}
+
+<button type="submit" class="btn">
+Submit Test
+</button>
+
+</form>
+
+<script>
+
+let time = {{test.duration}} * 60;
+
+let timer = document.getElementById("timer");
+
+let form = document.getElementById("testForm");
+
+let countdown = setInterval(function(){
+
+let minutes = Math.floor(time/60);
+
+let seconds = time % 60;
+
+seconds = seconds < 10 ? "0" + seconds : seconds;
+
+timer.innerHTML = minutes + ":" + seconds;
+
+time--;
+
+if(time < 0){
+
+clearInterval(countdown);
+
+alert("Time is over! Test submitted.");
+
+form.submit();
+
+}
+
+},1000);
+
+</script>
+
+{% endblock %}

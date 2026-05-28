@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{standard.name}} Subjects</h1>
+
+<div class="card-container">
+
+{% for s in subjects %}
+
+<div class="card">
+
+<h3>{{s.name}}</h3>
+
+<a href="/subject/{{s.id}}/" class="btn">
+Study Material
+</a>
+
+<br><br>
+
+<a href="/subject/{{s.id}}/mocktests/" class="btn">
+Mock Test
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

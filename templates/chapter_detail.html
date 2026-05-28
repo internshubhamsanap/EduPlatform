@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="title">{{chapter.title}}</h1>
+
+{% for m in materials %}
+
+<div class="material-box">
+
+<h2 class="material-heading">
+{{m.title}}
+</h2>
+
+<div class="material-content">
+
+{{m.content|linebreaks}}
+
+</div>
+
+{% if m.is_premium %}
+
+<p class="premium">
+Premium Content
+</p>
+
+<a href="/payment/buy/{{m.id}}/study_material/" class="btn">
+Buy ₹{{m.price}}
+</a>
+
+{% else %}
+
+{% if m.pdf %}
+
+<a href="{{m.pdf.url}}" class="btn" target="_blank">
+Download PDF
+</a>
+
+{% endif %}
+
+{% endif %}
+
+<hr>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

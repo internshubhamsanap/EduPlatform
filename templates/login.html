@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(120deg,#0f172a,#1e293b);
+}
+
+/* container */
+
+.login-container{
+
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:90vh;
+
+}
+
+/* card */
+
+.login-card{
+
+display:flex;
+
+width:850px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(14px);
+
+border-radius:10px;
+
+overflow:hidden;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+
+animation:fadeIn 0.6s ease;
+
+}
+
+/* left image */
+
+.login-image{
+
+width:45%;
+
+background:url("https://images.unsplash.com/photo-1497493292307-31c376b6e479") center/cover;
+
+position:relative;
+
+}
+
+.login-image::after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(120deg,rgba(37,99,235,0.7),rgba(79,70,229,0.7));
+
+}
+
+/* form section */
+
+.form-box{
+
+width:55%;
+
+padding:35px;
+
+color:white;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+/* title */
+
+.form-box h2{
+
+font-size:20px;
+
+margin-bottom:20px;
+
+font-weight:500;
+
+}
+
+/* inputs */
+
+.form-box input{
+
+width:100%;
+
+padding:10px;
+
+margin-bottom:14px;
+
+font-size:13px;
+
+border:none;
+
+border-radius:6px;
+
+background:rgba(255,255,255,0.12);
+
+color:white;
+
+transition:0.2s;
+
+}
+
+/* focus */
+
+.form-box input:focus{
+
+background:rgba(255,255,255,0.2);
+
+outline:none;
+
+}
+
+/* button */
+
+.btn{
+
+padding:10px;
+
+font-size:13px;
+
+background:linear-gradient(120deg,#2563eb,#4f46e5);
+
+border:none;
+
+border-radius:6px;
+
+color:white;
+
+cursor:pointer;
+
+transition:0.25s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 5px 18px rgba(79,70,229,0.4);
+
+}
+
+/* animation */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* responsive */
+
+@media(max-width:850px){
+
+.login-card{
+
+flex-direction:column;
+
+width:95%;
+
+}
+
+.login-image{
+
+height:160px;
+
+width:100%;
+
+}
+
+.form-box{
+
+width:100%;
+
+}
+
+}
+
+</style>
+
+<div class="login-container">
+
+<div class="login-card">
+
+<div class="login-image"></div>
+
+<div class="form-box">
+
+<h2>Login</h2>
+
+<form method="post">
+
+{% csrf_token %}
+
+<input type="email" name="email" placeholder="Email">
+
+<input type="password" name="password" placeholder="Password">
+
+<button class="btn">Login</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

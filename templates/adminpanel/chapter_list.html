@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Chapters</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+<th>Standard</th>
+<th>Subject</th>
+<th>Chapter</th>
+</tr>
+
+{% for c in data %}
+<tr>
+<td>{{ c.subject.standard.name }}</td>
+<td>{{ c.subject.name }}</td>
+<td>{{ c.title }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
+
+
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="page-title">📚 Chapters</h2>
+
+<table class="custom-table">
+<tr>
+<th>Standard</th>
+<th>Subject</th>
+<th>Chapter</th>
+</tr>
+
+{% for c in data %}
+<tr>
+<td>{{ c.subject.standard.name }}</td>
+<td>{{ c.subject.name }}</td>
+<td>{{ c.title }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<style>
+
+/* PAGE TITLE */
+.page-title{
+    margin-bottom:20px;
+    font-weight:600;
+    color:#1e293b;
+}
+
+/* TABLE DESIGN */
+.custom-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.custom-table th{
+    background:linear-gradient(135deg,#6366f1,#4f46e5);
+    color:white;
+    padding:12px;
+    text-align:left;
+    font-weight:500;
+}
+
+/* ROWS */
+.custom-table td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+/* STRIPED ROWS */
+.custom-table tr:nth-child(even){
+    background:#f8fafc;
+}
+
+/* HOVER EFFECT */
+.custom-table tr:hover{
+    background:#e0e7ff;
+    transition:0.3s;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .custom-table{
+        font-size:14px;
+    }
+}
+
+</style>
+
+{% endblock %}

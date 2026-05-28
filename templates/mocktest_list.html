@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.page-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.page-title {
+    color: #1e293b;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* GRID */
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* CARD DESIGN */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* TOP STRIP */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 100%;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+/* TITLE */
+.card h3 {
+    font-size: 18px;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+/* DETAILS */
+.card p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* DISABLED BUTTON */
+.btn-disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* BADGE */
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 12px;
+    background: #22c55e;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.badge.attempted {
+    background: #ef4444;
+}
+
+</style>
+
+<div class="page-container">
+
+    <h2 class="page-title">Available Mock Tests</h2>
+
+    <div class="test-grid">
+
+        {% for t in tests %}
+
+        <div class="card">
+
+            {% if t.id in attempted_tests %}
+                <div class="badge attempted">Attempted</div>
+            {% else %}
+                <div class="badge">New</div>
+            {% endif %}
+
+            <h3>{{t.title}}</h3>
+
+            <p>⏱ Duration: {{t.duration}} minutes</p>
+
+            {% if t.id in attempted_tests %}
+
+                <button class="btn btn-disabled" disabled>
+                    Already Attempted
+                </button>
+
+            {% else %}
+
+                <a href="{% url 'instructions' t.id %}" class="btn">
+                    Start Test →
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

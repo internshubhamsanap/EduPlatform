@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Test Result</h1>
+
+<h2>{{test.title}}</h2>
+
+<h2>Score: {{score}} / {{total}}</h2>
+
+<a href="/accounts/dashboard/" class="btn">
+View Dashboard
+</a>
+
+{% endblock %}

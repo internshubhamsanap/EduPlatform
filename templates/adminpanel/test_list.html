@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Mock Tests</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+<th>Standard</th>
+<th>Subject</th>
+<th>Test</th>
+</tr>
+
+{% for t in data %}
+<tr>
+<td>{{ t.subject.standard.name }}</td>
+<td>{{ t.subject.name }}</td>
+<td>{{ t.title }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

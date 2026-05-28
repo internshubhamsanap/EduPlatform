@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{test.title}}</h1>
+
+<p>Duration: {{test.duration}} minutes</p>
+
+<p>
+Test Start Time:
+{{test.start_time}}
+</p>
+
+<p id="timer"></p>
+
+
+<a href="{% url 'start_test' test.id %}" class="btn">
+Start Test
+</a>
+
+
+
+
+
+
+<script>
+let btn = document.getElementById("startBtn");
+let startTime = new Date("{{ test.start_time|date:'c' }}").getTime();
+
+if(new Date().getTime() < startTime){
+    btn.style.pointerEvents = "none";
+    btn.style.opacity = "0.5";
+}
+</script>
+
+
+
+
+
+
+
+
+<script>
+
+let startTime = new Date("{{ test.start_time|date:'c' }}").getTime();
+
+let x = setInterval(function(){
+
+let now = new Date().getTime();
+
+let distance = startTime - now;
+
+let days = Math.floor(distance/(1000*60*60*24));
+let hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+let seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+"Starts in: " + days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+
+if(distance < 0){
+    clearInterval(x);
+    document.getElementById("timer").innerHTML = "Test Started";
+}
+
+},1000);
+
+</script>
+
+{% endblock %}
